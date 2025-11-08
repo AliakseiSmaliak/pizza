@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block user %}
+    <div class="reg-log register-page">
+        <form action="{% url 'register_user' %}" method="post">
+            <h2 class="title">Регистрация</h2>
+            {% csrf_token %}
+            {{form}}
+            <input type="submit" value="Зарегистрироваться">
+        </form>
+    </div>
+{% endblock user %}

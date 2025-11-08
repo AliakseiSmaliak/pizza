@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block catalog %}
+<h2 class="title">Каталог</h2>
+<div class="catalog-container">
+    <ul class="catalog">
+        {% for item in page_obj %}
+        <li class="pizza-card">
+            <h4 class="pizza-title">{{ item.title }}</h4>
+            <ul class="category-list">
+            {% for cat in item.cathegory.all %}
+                <li class="category-item">{{ cat.value }}</li>
+            {% endfor %}
+            </ul>
+            <img src="{{item.image}}" alt="img" class="pizza-img">
+            <p class="desc">{{ item.text }}</p>
+            <p class="price">Цена: {{ item.price }} р</p>
+            <button class="add">Добавить</button>
+        </li>
+    {% endfor %}
+    {% include "blocks/pages.html" %}
+    </ul>
+</div>
+{% endblock catalog %}
